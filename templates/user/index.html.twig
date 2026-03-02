@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Users — PAWHUB{% endblock %}
+
+{% block body %}
+<section style="padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h2>Users</h2>
+        <div class="actions"><a class="button" href="{{ path('app_user_new') }}">Create User</a></div>
+    </div>
+
+    <div style="background:white;padding:12px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.04);">
+        <table style="width:100%;border-collapse:collapse;">
+            <thead style="text-align:left;border-bottom:1px solid #eee;color:#555;">
+                <tr>
+                    <th style="padding:10px">Username</th>
+                    <th style="padding:10px">Roles</th>
+                    <th style="padding:10px">Created</th>
+                    <th style="padding:10px;text-align:right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users|default([]) %}
+                    <tr style="border-bottom:1px solid #f7f7f7;">
+                        <td style="padding:12px">{{ user.username }}</td>
+                        <td style="padding:12px">{{ user.roles|join(', ') }}</td>
+                        <td style="padding:12px">{{ user.createdAt|date('Y-m-d')|default('—') }}</td>
+                        <td style="padding:12px;text-align:right"><a href="{{ path('app_user_show', {id: user.id}) }}">View</a> · <a href="{{ path('app_user_edit', {id: user.id}) }}">Edit</a></td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" style="padding:18px;text-align:center;color:#888">No users yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

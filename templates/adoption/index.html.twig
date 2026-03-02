@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Adoption Requests — PAWHUB{% endblock %}
+
+{% block body %}
+<section style="padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h2>Adoption Requests</h2>
+        <div class="actions">
+            <a href="{{ path('app_adoption_new') }}" class="btn btn-primary" style="background-color: #7B4AE2; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 500; transition: background-color 0.2s;">
+                + New Request
+            </a>
+        </div>
+    </div>
+
+    <p class="muted">Pending: <strong>{{ pending|default(0) }}</strong></p>
+
+    <div style="background:white;padding:12px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.04);">
+        <table style="width:100%;border-collapse:collapse;">
+            <thead style="text-align:left;border-bottom:1px solid #eee;color:#555;">
+                <tr>
+                    <th style="padding:10px">Submitted</th>
+                    <th style="padding:10px">Pet</th>
+                    <th style="padding:10px">Requester</th>
+                    <th style="padding:10px">Status</th>
+                    <th style="padding:10px;text-align:right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in requests|default([]) %}
+                    <tr style="border-bottom:1px solid #f7f7f7;">
+                        <td style="padding:12px">{{ req.createdAt|date('Y-m-d') }}</td>
+                        <td style="padding:12px">{{ req.pet.name ?? 'N/A' }}</td>
+                        <td style="padding:12px">{{ req.user.username ?? 'N/A' }}</td>
+                        <td style="padding:12px">{{ req.status }}</td>
+                        <td style="padding:12px;text-align:right"><a href="{{ path('app_adoption_show', {id: req.id}) }}">View</a> · <a href="{{ path('app_adoption_edit', {id: req.id}) }}">Edit</a></td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" style="padding:18px;text-align:center;color:#888">No adoption requests.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pet.name }} — PAWHUB{% endblock %}
+
+{% block body %}
+<section style="padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>{{ pet.name }}</h2>
+        <div>
+            <a class="button" href="{{ path('app_pet_edit', {id: pet.id}) }}">Edit</a>
+            <form method="post" action="{{ path('app_pet_delete', {id: pet.id}) }}" style="display:inline-block;margin-left:8px;">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ pet.id) }}">
+                <button type="submit" onclick="return confirm('Delete this pet?')">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <div style="background:white;padding:16px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.04);margin-top:12px;">
+        <dl>
+            <dt>Name</dt>
+            <dd>{{ pet.name }}</dd>
+            <dt>Type</dt>
+            <dd>{{ pet.type }}</dd>
+            <dt>Breed</dt>
+            <dd>{{ pet.breed }}</dd>
+            <dt>Age</dt>
+            <dd>{{ pet.age }}</dd>
+            <dt>Status</dt>
+            <dd>{{ pet.status }}</dd>
+        </dl>
+    </div>
+</section>
+{% endblock %}

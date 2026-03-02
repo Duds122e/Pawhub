@@ -9,3 +9,12 @@
 
 controllers:
     resource: routing.controllers
+
+# Appointment routes
+appointment_index:
+    path: /appointment
+    controller: App\Controller\AppointmentController::index
+
+appointment_new:
+    path: /appointment/new
+    controller: App\Controller\AppointmentController::new

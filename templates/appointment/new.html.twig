@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Appointment{% endblock %}
+
+{% block body %}
+    <h1>New Appointment</h1>
+    <div class="card" style="max-width: 700px; margin: 0 auto; box-shadow: 0 2px 8px #ccc; padding: 2rem; border-radius: 1rem;">
+        {{ form_start(form) }}
+        <h3>Appointment Details</h3>
+        <div class="row mb-3">
+            <div class="col">{{ form_row(form.dateTime) }}</div>
+            <div class="col">{{ form_row(form.location) }}</div>
+        </div>
+        <div class="mb-3">{{ form_row(form.reason) }}</div>
+        <hr>
+        <h3>Owner/Client Information</h3>
+        <div class="row mb-3">
+            <div class="col">{{ form_row(form.ownerName) }}</div>
+            <div class="col">{{ form_row(form.contactPhone) }}</div>
+        </div>
+        <div class="mb-3">{{ form_row(form.address) }}</div>
+        <div class="mb-3">{{ form_row(form.emergencyContact) }}</div>
+        <hr>
+        <h3>Pet Details</h3>
+        <div class="mb-3">{{ form_row(form.petName) }}</div>
+        <div class="row mb-3">
+            <div class="col">{{ form_row(form.petSpecies) }}</div>
+            <div class="col">{{ form_row(form.petBreed) }}</div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">{{ form_row(form.petColor) }}</div>
+            <div class="col">{{ form_row(form.petSex) }}</div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">{{ form_row(form.petSpayNeuter) }}</div>
+            <div class="col">{{ form_row(form.petWeight) }}</div>
+        </div>
+        <div class="row mb-3">
+            <div class="col">{{ form_row(form.petDob) }}</div>
+            <div class="col">{{ form_row(form.petMicrochip) }}</div>
+        </div>
+        <button class="btn btn-success mt-3">Create</button>
+        {{ form_end(form) }}
+        <a href="{{ path('appointment_index') }}" class="btn btn-link mt-2">Back to list</a>
+    </div>
+{% endblock %}

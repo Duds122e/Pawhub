@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Appointments{% endblock %}
+
+{% block body %}
+    <h1>Appointments</h1>
+    <a href="{{ path('appointment_new') }}" class="btn btn-primary mb-3">New Appointment</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date & Time</th>
+                <th>User</th>
+                <th>Pet</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.id }}</td>
+                <td>{{ appointment.dateTime|date('Y-m-d H:i') }}</td>
+                <td>{{ appointment.user.username }}</td>
+                <td>{{ appointment.pet.name }}</td>
+                <td>
+                    <a href="{{ path('appointment_show', {'id': appointment.id}) }}" class="btn btn-sm btn-info">View</a>
+                    <a href="{{ path('appointment_edit', {'id': appointment.id}) }}" class="btn btn-sm btn-warning">Update</a>
+                    <form method="post" action="{{ path('appointment_delete', {'id': appointment.id}) }}" style="display:inline-block" onsubmit="return confirm('Are you sure?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ appointment.id) }}">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">No appointments found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Appointment Details{% endblock %}
+
+{% block body %}
+    <h1>Appointment Details</h1>
+    <table class="table">
+        <tr><th>ID</th><td>{{ appointment.id }}</td></tr>
+        <tr><th>Date & Time</th><td>{{ appointment.dateTime|date('Y-m-d H:i') }}</td></tr>
+        <tr><th>User</th><td>{{ appointment.user.username }}</td></tr>
+        <tr><th>Pet</th><td>{{ appointment.pet.name }}</td></tr>
+        <!-- Add more fields as needed -->
+    </table>
+    <a href="{{ path('appointment_edit', {'id': appointment.id}) }}" class="btn btn-warning">Update</a>
+    <a href="{{ path('appointment_index') }}" class="btn btn-secondary">Back to list</a>
+{% endblock %}

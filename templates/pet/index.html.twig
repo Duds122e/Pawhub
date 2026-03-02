@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pets — PAWHUB{% endblock %}
+
+{% block body %}
+<section class="admin-section" style="padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h2>Pet Profiles</h2>
+        <div class="actions"><a class="button" href="{{ path('app_pet_new') }}">Create Pet</a></div>
+    </div>
+
+    <p class="muted">Total pets: <strong>{{ pets|default(0) }}</strong></p>
+
+    <div class="table-card" style="background:white;padding:16px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.05);">
+        <table style="width:100%;border-collapse:collapse;">
+            <thead style="text-align:left;border-bottom:1px solid #eee;color:#555;">
+                <tr>
+                    <th style="padding:10px">Name</th>
+                    <th style="padding:10px">Type</th>
+                    <th style="padding:10px">Breed</th>
+                    <th style="padding:10px">Age</th>
+                    <th style="padding:10px">Status</th>
+                    <th style="padding:10px;text-align:right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pet in pet_list|default([]) %}
+                    <tr style="border-bottom:1px solid #f1f1f1;">
+                        <td style="padding:12px">{{ pet.name }}</td>
+                        <td style="padding:12px">{{ pet.type }}</td>
+                        <td style="padding:12px">{{ pet.breed }}</td>
+                        <td style="padding:12px">{{ pet.age }}</td>
+                        <td style="padding:12px">{{ pet.status }}</td>
+                        <td style="padding:12px;text-align:right"><a href="{{ path('app_pet_show', {id: pet.id}) }}">View</a> · <a href="{{ path('app_pet_edit', {id: pet.id}) }}">Edit</a></td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" style="padding:18px;text-align:center;color:#888">No pets available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

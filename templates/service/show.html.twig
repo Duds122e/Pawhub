@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ service.name }} — PAWHUB{% endblock %}
+
+{% block body %}
+<section style="padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>{{ service.name }}</h2>
+        <div>
+            <a class="button" href="{{ path('app_service_edit', {id: service.id}) }}">Edit</a>
+            <form method="post" action="{{ path('app_service_delete', {id: service.id}) }}" style="display:inline-block;margin-left:8px;">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ service.id) }}">
+                <button type="submit" onclick="return confirm('Delete this service?')">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <div style="background:white;padding:16px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.04);margin-top:12px;">
+        <dl>
+            <dt>Name</dt>
+            <dd>{{ service.name }}</dd>
+            <dt>Description</dt>
+            <dd>{{ service.description }}</dd>
+            <dt>Price</dt>
+            <dd>{{ service.price }}</dd>
+        </dl>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,519 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Adoption Request — PAWHUB{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* Pet Food Theme Inspired Styles */
+        body {
+            background: linear-gradient(135deg, #fff7e6 0%, #ffe5b4 100%);
+            color: #2D2D2D;
+            font-family: 'Baloo 2', 'Comic Sans MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .adoption-container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .adoption-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .adoption-header h1 {
+            color: #ff7a00;
+            font-size: 2.8rem;
+            font-family: 'Baloo 2', cursive, sans-serif;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        .adoption-header p {
+            color: #ffb84d;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .adoption-form {
+            background: #fff;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 8px 32px rgba(255, 122, 0, 0.08), 0 1.5px 6px #ffd699;
+            margin-bottom: 3rem;
+            border: 2px solid #ffe5b4;
+        }
+
+        fieldset {
+            border: 2px solid #ffd699;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.5rem 1.2rem 1.5rem;
+            margin: 2rem 0;
+            background-color: #fff7e6;
+        }
+
+        fieldset legend {
+            background: white;
+            padding: 0.5rem 1rem;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #4B5563;
+        }
+        
+        legend {
+            background: white;
+            padding: 0 1rem;
+            font-weight: 600;
+            color: #4B5563;
+            font-size: 1.1rem;
+            width: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        /* Enhanced Select Dropdown */
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background-color: #FFFFFF;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2em;
+            padding-right: 2.5rem;
+            cursor: pointer;
+        }
+        
+        /* Remove default arrow in IE */
+        .form-control::-ms-expand {
+            display: none;
+        }
+        
+        /* Focus state */
+        .form-control:focus {
+            border-color: #7B4AE2;
+            box-shadow: 0 0 0 3px rgba(123, 74, 226, 0.1);
+            outline: none;
+        }
+        
+        .form-control:focus {
+            border-color: #7B4AE2;
+            box-shadow: 0 0 0 3px rgba(123, 74, 226, 0.1);
+            outline: none;
+            background-color: white;
+        }
+        
+        .form-control:focus {
+            border-color: #7B4AE2;
+            box-shadow: 0 0 0 3px rgba(123, 74, 226, 0.1);
+            outline: none;
+        }
+        
+        /* Pet Selection */
+        .pet-selection {
+            margin: 2rem 0;
+        }
+        
+        .pet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+        }
+        
+        .pet-option {
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pet-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pet-option.selected {
+            border-color: #7B4AE2;
+            box-shadow: 0 0 0 2px rgba(123, 74, 226, 0.3);
+        }
+        
+        .pet-option img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-bottom: 1px solid #F3F4F6;
+        }
+        
+        .pet-info {
+            padding: 1.25rem;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .pet-info h4 {
+            margin: 0 0 0.5rem;
+            color: #2D2D2D;
+            font-size: 1.1rem;
+        }
+        
+        .pet-meta {
+            font-size: 0.9rem;
+            color: #6B7280;
+        }
+        
+        .pet-meta span {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        input[type="radio"] {
+            display: none;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background-color: #7B4AE2;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6a3bc9;
+        }
+        
+        /* Responsive Adjustments */
+        /* Form Buttons */
+        .form-actions {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #E5E7EB;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background-color: #7B4AE2;
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6a3bc9;
+            transform: translateY(-1px);
+        }
+        
+        /* Responsive Adjustments */
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .form-control {
+                padding: 1rem 1.2rem;
+                font-size: 1.05rem;
+                min-height: 3.5rem;
+            }
+            
+            /* Increase touch target size for mobile */
+            select.form-control option {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+            .adoption-container {
+                padding: 0 1rem;
+            }
+            
+            .adoption-form {
+                padding: 1.25rem;
+            }
+            
+            .adoption-header h1 {
+                font-size: 1.75rem;
+                margin-bottom: 0.75rem;
+            }
+            
+            .adoption-header p {
+                font-size: 1rem;
+            }
+            
+            fieldset {
+                padding: 1.25rem;
+                margin: 1.5rem 0;
+            }
+            
+            .pet-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .btn {
+                width: 100%;
+                padding: 0.75rem;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="adoption-container">
+    <div class="adoption-header">
+        <h1>Adoption Application</h1>
+        <p>Please select a pet and fill out this form to help us understand your home environment and experience with pets.</p>
+    </div>
+    
+    <div class="adoption-form">
+        {{ form_start(form, {
+            'attr': {
+                'class': 'adoption-form-container',
+                'novalidate': 'novalidate'
+            }
+        }) }}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+            
+            <div class="form-group">
+                {{ form_label(form.status, 'Status *', {'label_attr': {'class': 'required'}}) }}
+                {{ form_widget(form.status, {
+                    'attr': {
+                        'class': 'form-control',
+                        'required': 'required'
+                    }
+                }) }}
+                {{ form_errors(form.status) }}
+            </div>
+            
+            <div class="form-group">
+                <label class="required">Select Pet to Adopt</label>
+                <div style="margin-bottom:1rem;">
+                    <select name="select_pet" class="form-control" required>
+                        <option value="">-- Select Pet --</option>
+                        <option value="1">Buddy (Dog, Male, 2 years)</option>
+                        <option value="2">Luna (Cat, Female, 1 year)</option>
+                        <option value="3">Thumper (Rabbit, Male, 6 months)</option>
+                    </select>
+                </div>
+                <div class="pet-selection">
+                    <div class="pet-grid">
+                        <!-- Pet Option 1 -->
+                        <label class="pet-option">
+                            <input type="radio" name="selected_pet" value="1" required>
+                            <img src="{{ asset('images/pets/dog1.jpg') }}" alt="Buddy the Dog" onerror="this.src='https://source.unsplash.com/random/400x300/?dog';">
+                            <div class="pet-info">
+                                <h4>Buddy</h4>
+                                <div class="pet-meta">
+                                    <span><i class="fas fa-dog"></i> Dog</span>
+                                    <span><i class="fas fa-venus-mars"></i> Male</span>
+                                    <span><i class="fas fa-birthday-cake"></i> 2 years</span>
+                                </div>
+                            </div>
+                        </label>
+                        
+                        <!-- Pet Option 2 -->
+                        <label class="pet-option">
+                            <input type="radio" name="selected_pet" value="2" required>
+                            <img src="{{ asset('images/pets/cat1.jpg') }}" alt="Luna the Cat" onerror="this.src='https://source.unsplash.com/random/400x300/?cat';">
+                            <div class="pet-info">
+                                <h4>Luna</h4>
+                                <div class="pet-meta">
+                                    <span><i class="fas fa-cat"></i> Cat</span>
+                                    <span><i class="fas fa-venus"></i> Female</span>
+                                    <span><i class="fas fa-birthday-cake"></i> 1 year</span>
+                                </div>
+                            </div>
+                        </label>
+                        
+                        <!-- Pet Option 3 -->
+                        <label class="pet-option">
+                            <input type="radio" name="selected_pet" value="3" required>
+                            <img src="{{ asset('images/pets/rabbit1.jpg') }}" alt="Thumper the Rabbit" onerror="this.src='https://source.unsplash.com/random/400x300/?rabbit';">
+                            <div class="pet-info">
+                                <h4>Thumper</h4>
+                                <div class="pet-meta">
+                                    <span><i class="fas fa-paw"></i> Rabbit</span>
+                                    <span><i class="fas fa-mars"></i> Male</span>
+                                    <span><i class="fas fa-birthday-cake"></i> 6 months</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <fieldset>
+                <legend>Home and Household Details</legend>
+                {{ form_row(form.residenceType, {
+                    'attr': {'class': 'form-control'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+                {{ form_row(form.householdMembers, {
+                    'attr': {'class': 'form-control'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+                {{ form_row(form.homeAgreement, {
+                    'attr': {'class': 'form-control'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+            </fieldset>
+            
+            <fieldset>
+                <legend>Pet History and Experience</legend>
+                {{ form_row(form.currentPets, {
+                    'attr': {'class': 'form-control'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+                {{ form_row(form.previousPets, {
+                    'attr': {'class': 'form-control'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+                {{ form_row(form.petExperience, {
+                    'attr': {'class': 'form-control'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+                {{ form_row(form.spayNeuter, {
+                    'attr': {'class': 'form-control'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+            </fieldset>
+            
+            <fieldset>
+                <legend>Pet Care and Commitment</legend>
+                {{ form_row(form.dailySchedule, {
+                    'attr': {'class': 'form-control', 'rows': '4'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+                {{ form_row(form.financials, {
+                    'attr': {'class': 'form-control'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+                {{ form_row(form.contingencyPlan, {
+                    'attr': {'class': 'form-control'},
+                    'row_attr': {'class': 'form-group'}
+                }) }}
+            </fieldset>
+            
+            <div class="form-group" style="text-align: center; margin-top: 2rem;">
+                <button type="submit" class="btn-primary">
+                    Submit Application
+                </button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make pet cards interactive
+            const petOptions = document.querySelectorAll('.pet-option');
+            
+            petOptions.forEach(option => {
+                const radio = option.querySelector('input[type="radio"]');
+                
+                // Highlight selected pet
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    petOptions.forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Check the radio input
+                    radio.checked = true;
+                });
+                
+                // Handle keyboard navigation
+                option.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        radio.checked = true;
+                        this.click();
+                    }
+                });
+                
+                // Update visual state when radio is checked programmatically
+                radio.addEventListener('change', function() {
+                    if (this.checked) {
+                        petOptions.forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        option.classList.add('selected');
+                    }
+                });
+            });
+            
+            // Form validation
+            const form = document.querySelector('.adoption-form-container');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const selectedPet = document.querySelector('input[name="selected_pet"]:checked');
+                    if (!selectedPet) {
+                        e.preventDefault();
+                        alert('Please select a pet to adopt');
+                        return false;
+                    }
+                    return true;
+                });
+            }
+        });
+    </script>
+{% endblock %}

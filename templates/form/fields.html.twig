@@ -1,0 +1,14 @@
+{# Hide all help text and tooltip icons #}
+{% block form_help -%}
+    {# Intentionally left empty to prevent help text from showing #}
+{%- endblock %}
+
+{% block form_label -%}
+    {{ parent() }}
+    {# No tooltip icon added here #}
+{%- endblock %}
+
+{% block form_widget_simple -%}
+    {{ parent() }}
+    {# No tooltip icon added here #}
+{%- endblock %}

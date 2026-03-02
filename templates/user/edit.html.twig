@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit User — PAWHUB{% endblock %}
+
+{% block body %}
+<section style="padding:24px;">
+    <h2>Edit User</h2>
+    <div style="background:white;padding:16px;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.04);margin-top:12px;">
+        {{ form_start(form) }}
+        {{ form_row(form.username) }}
+        {{ form_row(form.password) }}
+        <div style="margin-top:12px;">{{ form_row(form.save) }}</div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}
